@@ -1,5 +1,8 @@
 import "./style.css";
 import "./sections/projects";
+import "./sections/experience";
+import "./sections/contact";
+import "./sections/footer";
 
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
@@ -72,6 +75,27 @@ if ("IntersectionObserver" in window && observedSections.length > 0) {
     { rootMargin: "-40% 0px -55% 0px", threshold: [0, 0.25, 0.5, 1] }
   );
   observedSections.forEach((section) => sectionObserver.observe(section));
+}
+
+/* ------------------------------------------------------------------ */
+/* Back to top                                                         */
+/* ------------------------------------------------------------------ */
+
+const backToTop = document.querySelector<HTMLButtonElement>(".back-to-top");
+
+if (backToTop) {
+  const toggleBackToTop = (): void => {
+    backToTop.dataset.visible = String(window.scrollY > 600);
+  };
+  window.addEventListener("scroll", toggleBackToTop, { passive: true });
+  toggleBackToTop();
+
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth"
+    });
+  });
 }
 
 /* ------------------------------------------------------------------ */
