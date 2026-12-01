@@ -3,20 +3,184 @@
 @tailwind utilities;
 
 /*
- * Design tokens:
- * - Typography: Inter / system sans stack.
- * - Surfaces: near-black ink (#111318) on off-white paper (#f7f6f2).
- * - Single accent color: blue (#2563eb).
- * - No gradients, no glassmorphism.
+ * Design tokens
+ * - Typography: Sora (display, 2 weights) + Inter (text, 2 weights), Google Fonts with preconnect.
+ * - Surfaces: near-black ink on off-white paper, one blue accent.
+ * - No gradients, no glassmorphism, no oversized display text.
  */
-
 :root {
   --color-ink: #111318;
+  --color-ink-soft: #3d4148;
+  --color-ink-muted: #6b7078;
   --color-paper: #f7f6f2;
+  --color-paper-deep: #eeede7;
+  --color-line: #ddd9d0;
   --color-accent: #2563eb;
-  --space-unit: 0.25rem;
+  --color-accent-deep: #1d4ed8;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgb(17 19 24 / 0.05), 0 8px 24px -12px rgb(17 19 24 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(17 19 24 / 0.06), 0 16px 40px -16px rgb(17 19 24 / 0.2);
+
+  /* Type scale (moderate — no oversized display text) */
+  --step--1: clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --step-2: clamp(1.375rem, 1.2rem + 0.9vw, 2rem);
+  --step-3: clamp(1.75rem, 1.4rem + 1.75vw, 3rem);
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Sora", "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  font-size: var(--step-0);
+  line-height: 1.65;
   @apply bg-paper text-ink font-sans antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  @apply text-ink;
+}
+
+h1 { font-size: var(--step-3); font-weight: 700; }
+h2 { font-size: var(--step-2); font-weight: 700; }
+h3 { font-size: var(--step-1); font-weight: 600; }
+
+.section-shell {
+  @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+}
+
+.section-pad {
+  @apply py-16 sm:py-20 lg:py-24;
+}
+
+.eyebrow {
+  font-size: var(--step--1);
+  @apply font-medium uppercase tracking-[0.18em] text-accent;
+}
+
+/* Skip link */
+.skip-link {
+  @apply absolute left-4 top-4 z-50 -translate-y-20 rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper transition-transform;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Focus visibility everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Nav */
+.site-header {
+  @apply sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-sm;
+}
+
+.nav-link {
+  @apply relative rounded-sm px-1 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-ink;
+}
+.nav-link::after {
+  content: "";
+  @apply absolute inset-x-1 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-200;
+}
+.nav-link:hover::after,
+.nav-link[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+.nav-link[aria-current="true"] {
+  @apply text-ink;
+}
+
+.nav-toggle {
+  @apply inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink transition-colors hover:bg-paper-deep;
+}
+.nav-toggle .bar {
+  @apply block h-0.5 w-5 bg-ink transition-transform duration-200;
+}
+.nav-toggle .bar + .bar {
+  margin-top: 0.3125rem;
+}
+.nav-toggle[aria-expanded="true"] .bar:nth-child(1) {
+  transform: translateY(0.4063rem) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .bar:nth-child(3) {
+  transform: translateY(-0.4063rem) rotate(-45deg);
+}
+
+.mobile-panel {
+  @apply overflow-hidden border-t border-line bg-paper transition-[max-height,opacity] duration-300 ease-out;
+  max-height: 0;
+  opacity: 0;
+}
+.mobile-panel[data-open="true"] {
+  max-height: 24rem;
+  opacity: 1;
+}
+.mobile-panel-link {
+  @apply block rounded-md px-3 py-3 text-base font-medium text-ink-soft transition-colors hover:bg-paper-deep hover:text-ink;
+}
+
+/* Buttons */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200;
+}
+.btn-primary {
+  @apply bg-accent text-white shadow-card hover:-translate-y-0.5 hover:bg-accent-deep hover:shadow-lift;
+}
+.btn-secondary {
+  @apply border border-ink/25 text-ink hover:-translate-y-0.5 hover:border-ink/60 hover:bg-paper-deep;
+}
+.btn-ghost-icon {
+  @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent;
+}
+
+/* Skills pills */
+.skill-pill {
+  @apply inline-flex items-center rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink-soft shadow-card transition-colors hover:border-accent hover:text-ink;
+}
+.skill-group {
+  @apply rounded-lg border border-line bg-white/70 p-6 shadow-card sm:p-8;
+}
+
+/* Scroll reveal (activated by main.ts) */
+.js-reveal {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.js-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .mobile-panel {
+    transition: none;
+  }
 }
