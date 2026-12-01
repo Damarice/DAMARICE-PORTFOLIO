@@ -145,7 +145,7 @@ try {
       lazy: i.loading === "lazy",
     }))
   );
-  check("12 project images", imgs.length === 12, `found ${imgs.length}`);
+  check("14 project images", imgs.length === 14, `found ${imgs.length}`);
   check("all project images load", imgs.every((i) => i.loaded));
   check("images have width/height + lazy", imgs.every((i) => i.dims && i.lazy));
 
@@ -180,13 +180,33 @@ try {
   });
   check("mobile menu toggles at 360px", menuOk);
 
-  // Contact form fields present
-  const form = await page.evaluate(() => ({
-    netlify: !!document.querySelector("#contact-form[data-netlify='true']"),
-    fields: ["contact-name", "contact-email", "contact-message"].every((id) => !!document.getElementById(id)),
-    labels: !!document.querySelector('label[for="contact-name"]'),
+  // Contact section: mailto CTA present, no form/data-netlify
+  const contact = await page.evaluate(() => ({
+    hasMailto: !!document.querySelector('#contact a[href^="mailto:menganyidamarice@gmail.com"]'),
+    hasNoForm: !document.querySelector("#contact form"),
+    hasNoNetlify: !document.querySelector("[data-netlify]"),
+    navMailtoOrAnchor: !!(document.querySelector('header a[href^="mailto:"]') || document.querySelector('header a[href="#contact"]')),
+    heroMailto: !!document.querySelector('#home a[href^="mailto:"]'),
+    footerMailto: !!document.querySelector('#site-footer a[href^="mailto:"]'),
   }));
-  check("netlify form + fields + labels", form.netlify && form.fields && form.labels);
+  check("contact section has mailto link", contact.hasMailto);
+  check("contact section has no form element", contact.hasNoForm);
+  check("no data-netlify anywhere", contact.hasNoNetlify);
+  check("nav has Get In Touch (anchor or mailto)", contact.navMailtoOrAnchor);
+  check("hero has mailto CTA", contact.heroMailto);
+  check("footer has mailto link", contact.footerMailto);
+
+  // Skills: at least 6 groups
+  const skillGroups = await page.evaluate(() => document.querySelectorAll(".skill-group").length);
+  check("at least 6 skill groups", skillGroups >= 6, `found ${skillGroups}`);
+
+  // Hero eyebrow contains "Frontend Specialist"
+  const eyebrow = await page.evaluate(() => document.querySelector(".eyebrow")?.textContent ?? "");
+  check("hero eyebrow contains Frontend Specialist", eyebrow.includes("Frontend Specialist"), eyebrow);
+
+  // Experience: at least 3 timeline entries
+  const timelineCount = await page.evaluate(() => document.querySelectorAll(".timeline-item").length);
+  check("at least 3 experience timeline entries", timelineCount >= 3, `found ${timelineCount}`);
 
   await page.close();
 } finally {

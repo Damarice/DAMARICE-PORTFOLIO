@@ -3,7 +3,7 @@
  * sites using the locally installed Chrome, then compresses each to WebP in
  * public/img/projects/. Run with: node scripts/capture-screenshots.mjs
  */
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile, access } from "node:fs/promises";
 import path from "node:path";
 import puppeteer from "puppeteer-core";
 import sharp from "sharp";
@@ -16,6 +16,8 @@ const SITES = [
   { slug: "seedpower", url: "https://seedpower-foundation.vercel.app/" },
   { slug: "africacsid", url: "https://africacsid.vercel.app/" },
   { slug: "dabecks", url: "https://dabecks.vercel.app/" },
+  { slug: "mywebbworks", url: "https://www.mywebbworks.com/" },
+  { slug: "serenesephere", url: "https://serenesephere.com/" },
   { slug: "welstand", url: "https://welstandhealth.co.ke/" },
   { slug: "sylverkerry", url: "https://sylverkerryimages.netlify.app/" },
   { slug: "tradewings", url: "https://tradewings.netlify.app/" },
@@ -28,7 +30,6 @@ const SITES = [
 ];
 
 await rm(TMP_DIR, { recursive: true, force: true });
-await rm(OUT_DIR, { recursive: true, force: true });
 await mkdir(TMP_DIR, { recursive: true });
 await mkdir(OUT_DIR, { recursive: true });
 
@@ -46,6 +47,13 @@ try {
   for (const site of SITES) {
     const pngPath = path.join(TMP_DIR, `${site.slug}.png`);
     const webpPath = path.join(OUT_DIR, `${site.slug}.webp`);
+    // Skip sites that already have a screenshot.
+    try {
+      await access(webpPath);
+      const meta = await sharp(webpPath).metadata();
+      results.push({ slug: site.slug, ok: true, bytes: 0, w: meta.width, h: meta.height, skipped: true });
+      continue;
+    } catch { /* not found — capture it */ }
     try {
       await page
         .goto(site.url, { waitUntil: "networkidle2", timeout: 30000 })
@@ -79,9 +87,10 @@ try {
 
 for (const r of results) {
   if (r.ok) {
-    console.log(`${r.slug}: ${r.w}x${r.h} ${(r.bytes / 1024).toFixed(0)} KB`);
+    const tag = r.skipped ? "SKIP" : "PASS";
+    console.log(`${tag} ${r.slug}: ${r.w}x${r.h} ${(r.bytes / 1024).toFixed(0)} KB`);
   } else {
-    console.error(`${r.slug}: FAILED ${r.error}`);
+    console.error(`FAIL ${r.slug}: ${r.error}`);
   }
 }
 const failed = results.filter((r) => !r.ok);

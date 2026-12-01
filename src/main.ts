@@ -1,7 +1,6 @@
 import "./style.css";
 import "./sections/projects";
 import "./sections/experience";
-import "./sections/contact";
 import "./sections/footer";
 
 const prefersReducedMotion = window.matchMedia(

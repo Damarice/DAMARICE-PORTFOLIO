@@ -71,6 +71,24 @@ export const featuredProjects: FeaturedProject[] = [
 
 export const clientProjects: ClientProject[] = [
   {
+    name: "MyWebbWorks",
+    description:
+      "Website studio focused on building websites that look great, load fast and grow your business. Mobile-first, SEO-ready builds with 90+ PageSpeed scores, delivered for clients across Africa. [Contribution details — please confirm your role]",
+    tech: ["HTML", "CSS", "JavaScript", "React"],
+    screenshot: SHOT("mywebbworks"),
+    alt: "Homepage of the MyWebbWorks website studio, showing the mobile-first, SEO-ready website services",
+    liveUrl: "https://www.mywebbworks.com/"
+  },
+  {
+    name: "Serene Sphere",
+    description:
+      "Wellness retreat and digital-detox travel platform in Kenya offering curated itineraries to Diani Beach, Maasai Mara, Amboseli, Samburu and Lake Naivasha. Tagline: Slow is the New Luxury. [Your role — please confirm]",
+    tech: ["HTML", "CSS", "JavaScript"],
+    screenshot: SHOT("serenesephere"),
+    alt: "Homepage of the Serene Sphere wellness retreat platform, showing the digital-detox travel packages in Kenya",
+    liveUrl: "https://serenesephere.com/"
+  },
+  {
     name: "Welstand Rehab Services",
     description:
       "Rehabilitation practice offering individualized occupational therapy and physiotherapy, with service details, therapist profiles and a contact flow.",
