@@ -160,6 +160,35 @@ h3 { font-size: var(--step-1); font-weight: 600; }
   @apply rounded-lg border border-line bg-white/70 p-6 shadow-card sm:p-8;
 }
 
+/* Projects */
+.btn-sm {
+  @apply px-5 py-2.5;
+}
+.tech-pill {
+  @apply inline-flex items-center rounded-full border border-line bg-white px-3 py-1 text-xs font-medium tracking-wide text-ink-soft;
+}
+.project-title {
+  font-size: var(--step-1);
+}
+.project-media {
+  @apply block overflow-hidden rounded-lg border border-line shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift;
+}
+.project-media img {
+  @apply block w-full;
+}
+.project-media:focus-visible {
+  outline-offset: 4px;
+}
+.client-card {
+  @apply flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift;
+}
+.client-card img {
+  @apply block aspect-[8/5] w-full border-b border-line object-cover object-top;
+}
+.client-card:focus-visible {
+  outline-offset: 4px;
+}
+
 /* Scroll reveal (activated by main.ts) */
 .js-reveal {
   opacity: 0;

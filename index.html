@@ -24,7 +24,7 @@
           Damarice&nbsp;Menganyi
         </a>
 
-        <nav aria-label="Main" class="hidden md:block">
+        <nav aria-label="Main" class="hidden lg:block">
           <ul class="flex items-center gap-7">
             <li><a class="nav-link" href="#home">Home</a></li>
             <li><a class="nav-link" href="#about">About</a></li>
@@ -39,7 +39,7 @@
         </nav>
 
         <button
-          class="nav-toggle md:hidden"
+          class="nav-toggle lg:hidden"
           type="button"
           aria-expanded="false"
           aria-controls="mobile-menu"
@@ -51,7 +51,7 @@
         </button>
       </div>
 
-      <div id="mobile-menu" class="mobile-panel md:hidden" data-open="false">
+      <div id="mobile-menu" class="mobile-panel lg:hidden" data-open="false">
         <nav aria-label="Mobile" class="section-shell flex flex-col gap-1 pb-6 pt-3">
           <a class="mobile-panel-link" href="#home">Home</a>
           <a class="mobile-panel-link" href="#about">About</a>
@@ -225,7 +225,31 @@
         </div>
       </section>
 
-      <!-- Projects: populated by a later feature -->
+      <!-- Projects -->
+      <section id="projects" class="section-pad border-t border-line bg-paper-deep" aria-labelledby="projects-heading">
+        <div class="section-shell">
+          <div class="js-reveal max-w-2xl">
+            <p class="eyebrow mb-4">Projects</p>
+            <h2 id="projects-heading">Selected work</h2>
+            <p class="mt-4 text-ink-soft">
+              Three flagship builds I designed and engineered in depth, plus
+              nine live client sites shipped over the past few years.
+            </p>
+          </div>
+
+          <div id="featured-projects" class="mt-12 space-y-16 sm:mt-16 sm:space-y-20 lg:space-y-24"></div>
+
+          <div class="js-reveal mt-16 sm:mt-20 lg:mt-24">
+            <h3>Client sites</h3>
+            <p class="mt-3 max-w-xl text-ink-soft">
+              Live websites built for clients, from foundations and NGOs to
+              equipment suppliers and consultancies.
+            </p>
+          </div>
+          <ul id="client-projects" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></ul>
+        </div>
+      </section>
+
       <!-- Experience: populated by a later feature -->
       <!-- Contact: populated by a later feature -->
     </main>

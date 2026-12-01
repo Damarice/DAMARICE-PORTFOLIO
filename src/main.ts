@@ -1,4 +1,5 @@
 import "./style.css";
+import "./sections/projects";
 
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
