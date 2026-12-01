@@ -73,7 +73,7 @@ export const clientProjects: ClientProject[] = [
   {
     name: "MyWebbWorks",
     description:
-      "Website studio focused on building websites that look great, load fast and grow your business. Mobile-first, SEO-ready builds with 90+ PageSpeed scores, delivered for clients across Africa. [Contribution details — please confirm your role]",
+      "My own development studio — I independently handle website development, technical implementation and client delivery. Mobile-first, SEO-ready builds with 90+ PageSpeed scores, delivered for clients across Africa.",
     tech: ["HTML", "CSS", "JavaScript", "React"],
     screenshot: SHOT("mywebbworks"),
     alt: "Homepage of the MyWebbWorks website studio, showing the mobile-first, SEO-ready website services",
@@ -82,8 +82,8 @@ export const clientProjects: ClientProject[] = [
   {
     name: "Serene Sphere",
     description:
-      "Wellness retreat and digital-detox travel platform in Kenya offering curated itineraries to Diani Beach, Maasai Mara, Amboseli, Samburu and Lake Naivasha. Tagline: Slow is the New Luxury. [Your role — please confirm]",
-    tech: ["HTML", "CSS", "JavaScript"],
+      "Developed the frontend of Serene Sphere using React, Next.js, TypeScript and Tailwind CSS. The platform covers wellness retreat and digital-detox travel packages in Kenya, including curated itineraries to Diani Beach, Maasai Mara, Amboseli, Samburu and Lake Naivasha.",
+    tech: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
     screenshot: SHOT("serenesephere"),
     alt: "Homepage of the Serene Sphere wellness retreat platform, showing the digital-detox travel packages in Kenya",
     liveUrl: "https://serenesephere.com/"
