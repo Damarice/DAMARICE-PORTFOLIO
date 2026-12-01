@@ -6,12 +6,12 @@ export default {
       colors: {
         ink: "#111318",
         "ink-soft": "#3d4148",
-        "ink-muted": "#6b7078",
+        "ink-muted": "#5e636b",
         paper: "#f7f6f2",
         "paper-deep": "#eeede7",
         line: "#ddd9d0",
-        accent: "#2563eb",
-        "accent-deep": "#1d4ed8"
+        accent: "#1d4ed8",
+        "accent-deep": "#1e40af"
       },
       fontFamily: {
         sans: [

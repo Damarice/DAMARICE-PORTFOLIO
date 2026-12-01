@@ -11,12 +11,12 @@
 :root {
   --color-ink: #111318;
   --color-ink-soft: #3d4148;
-  --color-ink-muted: #6b7078;
+  --color-ink-muted: #5e636b;
   --color-paper: #f7f6f2;
   --color-paper-deep: #eeede7;
   --color-line: #ddd9d0;
-  --color-accent: #2563eb;
-  --color-accent-deep: #1d4ed8;
+  --color-accent: #1d4ed8;
+  --color-accent-deep: #1e40af;
 
   --radius-sm: 0.375rem;
   --radius-md: 0.75rem;
@@ -238,7 +238,7 @@ section[id] {
   @apply mb-2 block text-sm font-semibold text-ink;
 }
 .form-field {
-  @apply block w-full rounded-md border border-line bg-paper px-4 py-3 text-ink shadow-card transition-colors placeholder:text-ink-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30;
+  @apply block w-full rounded-md border border-line bg-paper px-4 py-3 text-ink shadow-card transition-colors placeholder:text-ink-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30;
 }
 .form-field.field-invalid {
   @apply border-red-600 focus:border-red-600 focus:ring-red-600/20;

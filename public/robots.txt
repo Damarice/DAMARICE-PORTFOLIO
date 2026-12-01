@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://damaricemenganyi.netlify.app/sitemap.xml
