@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens:
+ * - Typography: Inter / system sans stack.
+ * - Surfaces: near-black ink (#111318) on off-white paper (#f7f6f2).
+ * - Single accent color: blue (#2563eb).
+ * - No gradients, no glassmorphism.
+ */
+
+:root {
+  --color-ink: #111318;
+  --color-paper: #f7f6f2;
+  --color-accent: #2563eb;
+  --space-unit: 0.25rem;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
